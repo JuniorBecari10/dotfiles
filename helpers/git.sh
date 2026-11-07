@@ -87,7 +87,9 @@ mkcd() {
 clone() {
     local bare=false
     local branch=""
+    local dest=""
     local args=()
+    local user repo
 
     while [[ $# -gt 0 ]]; do
         case "$1" in
@@ -101,6 +103,14 @@ clone() {
                     return 1
                 fi
                 branch="$2"
+                shift 2
+                ;;
+            -d|--dir)
+                if [[ -z "$2" ]]; then
+                    echo "Error: --dir requires an argument" >&2
+                    return 1
+                fi
+                dest="$2"
                 shift 2
                 ;;
             -*)
@@ -121,8 +131,8 @@ clone() {
         user="${args[0]}"
         repo="${args[1]}"
     else
-        echo "Usage: clone [-b|--bare] [-B|--branch <branch>] <repo>" >&2
-        echo "       clone [-b|--bare] [-B|--branch <branch>] <user> <repo>" >&2
+        echo "Usage: clone [-b|--bare] [-B|--branch <branch>] [-d|--dir <dir>] <repo>" >&2
+        echo "       clone [-b|--bare] [-B|--branch <branch>] [-d|--dir <dir>] <user> <repo>" >&2
         return 1
     fi
 
@@ -130,6 +140,7 @@ clone() {
     "$bare" && cmd+=(--bare)
     [[ -n "$branch" ]] && cmd+=(--branch "$branch")
     cmd+=("https://github.com/$user/$repo.git")
+    [[ -n "$dest" ]] && cmd+=("$dest")
 
     "${cmd[@]}"
 }

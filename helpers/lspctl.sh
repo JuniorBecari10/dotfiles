@@ -1,4 +1,4 @@
 lspctl() (
-    cd ~/dev/lspctl || return
+    cd ~/dev/lspctl-old || return
     cargo run -q -- "$@"
 )

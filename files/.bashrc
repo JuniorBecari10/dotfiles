@@ -74,3 +74,5 @@ parse_git_branch() {
 }
 
 PS1='\[\e[1;32m\]\w\[\e[0m\]\[\e[1;31m\]$(parse_git_branch)\[\e[0m\] \$ '
+
+. "$HOME/.local/share/../bin/env"

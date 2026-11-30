@@ -33,7 +33,6 @@ x = ":bc"
 X = ":bc!"
 q = ":q"
 Q = ":q!"
-m = ":! make run"
 
 [editor.cursor-shape]
 insert = "bar"

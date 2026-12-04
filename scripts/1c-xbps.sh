@@ -12,7 +12,7 @@ i3 i3blocks i3lock
 kitty helix yazi
 rofi rofi-calc
 redshift xprop
-git xdotool
+git xdotool cloc
 pavucontrol
 network-manager-applet
 firefox

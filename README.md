@@ -59,6 +59,7 @@ If you know of some change that keeps the same experience while reducing the num
 - **Boot Mode**: UEFI
 - **Swap Size**: 2 GB
 - **Swap Type**: File (swapfile)
+- **Disk Encryption**: No
 
 ### My wallpaper
 

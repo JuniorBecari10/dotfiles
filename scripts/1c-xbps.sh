@@ -21,8 +21,7 @@ feh xtools-minimal
 xfce4-clipman-plugin
 NetworkManager
 xcompmgr rustup
-python3 tree
-go ripgrep
+python3 go ripgrep
 github-cli 7zip numlockx
 xorg-minimal xf86-input-libinput setxkbmap
 xinit fontconfig mesa-dri
@@ -34,9 +33,7 @@ pipewire alsa-pipewire
 xclip Thunar
 fastfetch
 noto-fonts-ttf noto-fonts-cjk noto-fonts-emoji
-flatpak
-htop curl
-dracut
+flatpak htop curl dracut
 dbus elogind
 wget chrony
 "

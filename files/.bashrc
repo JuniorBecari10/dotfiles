@@ -15,12 +15,11 @@ alias fehe='feh --edit'
 alias ls='ls --color=auto'
 alias ll='ls -l'
 alias la='ls -la'
-alias lah='ls -lah'
+alias lh='ls -lah'
+alias le='ls -1'
+alias lea='ls -1a'
 
 alias ff='fastfetch'
-alias fsi='dotnet fsi'
-alias fsx='fsi'
-
 alias gc='gitcheck'
 alias gs='git status'
 
@@ -28,8 +27,6 @@ alias yz='yazi'
 alias update-grub='sudo grub-mkconfig -o /boot/grub/grub.cfg'
 alias clean-kernels='sudo vkpurge rm all'
 alias killall='pkill -9'
-alias le='ls -1'
-alias lea='ls -1a'
 
 export EDITOR=hx
 

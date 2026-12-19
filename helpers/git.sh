@@ -85,37 +85,64 @@ mkcd() {
 }
 
 clone() {
-    local bare=false
-    local branch=""
     local dest=""
     local args=()
+    local flags=()
     local user repo
+
+    # Git clone options that take a separate value argument
+    local -a value_opts=(
+        -b --branch
+        -o --origin
+        -c --config
+        -j --jobs
+        -u --upload-pack
+        --depth
+        --shallow-since
+        --shallow-exclude
+        --reference
+        --reference-if-able
+        --separate-git-dir
+        --template
+        --filter
+        --server-option
+        --bundle-uri
+        --ref-format
+        --revision
+    )
 
     while [[ $# -gt 0 ]]; do
         case "$1" in
-            -b|--bare)
-                bare=true
-                shift
-                ;;
-            -B|--branch)
-                if [[ -z "$2" ]]; then
-                    echo "Error: --branch requires an argument" >&2
-                    return 1
-                fi
-                branch="$2"
-                shift 2
-                ;;
             -d|--dir)
                 if [[ -z "$2" ]]; then
-                    echo "Error: --dir requires an argument" >&2
+                    echo "Error: $1 requires an argument" >&2
                     return 1
                 fi
                 dest="$2"
                 shift 2
                 ;;
+            --)
+                shift
+                args+=("$@")
+                break
+                ;;
+            --*=*)
+                # Long option with inline value, e.g. --depth=1
+                flags+=("$1")
+                shift
+                ;;
             -*)
-                echo "Unknown option: $1" >&2
-                return 1
+                if [[ " ${value_opts[*]} " == *" $1 "* ]]; then
+                    if [[ $# -lt 2 ]]; then
+                        echo "Error: $1 requires an argument" >&2
+                        return 1
+                    fi
+                    flags+=("$1" "$2")
+                    shift 2
+                else
+                    flags+=("$1")
+                    shift
+                fi
                 ;;
             *)
                 args+=("$1")
@@ -131,15 +158,12 @@ clone() {
         user="${args[0]}"
         repo="${args[1]}"
     else
-        echo "Usage: clone [-b|--bare] [-B|--branch <branch>] [-d|--dir <dir>] <repo>" >&2
-        echo "       clone [-b|--bare] [-B|--branch <branch>] [-d|--dir <dir>] <user> <repo>" >&2
+        echo "Usage: clone [git clone flags] [-d|--dir <dir>] <repo>" >&2
+        echo "       clone [git clone flags] [-d|--dir <dir>] <user> <repo>" >&2
         return 1
     fi
 
-    local cmd=(git clone)
-    "$bare" && cmd+=(--bare)
-    [[ -n "$branch" ]] && cmd+=(--branch "$branch")
-    cmd+=("https://github.com/$user/$repo.git")
+    local cmd=(git clone "${flags[@]}" "https://github.com/$user/$repo.git")
     [[ -n "$dest" ]] && cmd+=("$dest")
 
     "${cmd[@]}"

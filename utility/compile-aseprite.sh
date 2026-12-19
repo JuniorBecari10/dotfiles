@@ -4,8 +4,8 @@ set -euo pipefail
 SRC="$HOME/dev/aseprite"
 PROGRAMS="$HOME/programs"
 
-# 1. Dependencies
-sudo xbps-install -Sy \
+# 1. Dependencies (installing as orphan packages)
+sudo xbps-install -Sy -A \
   git curl unzip cmake ninja pkg-config clang \
   libcxx-devel libcxxabi-devel \
   fontconfig-devel freetype-devel harfbuzz-devel zlib-devel \
@@ -71,3 +71,6 @@ mkdir -p "$PROGRAMS"
 ln -sf "$SRC/build/bin/aseprite" "$PROGRAMS/aseprite"
 
 echo ">> Done: $PROGRAMS/aseprite -> $SRC/build/bin/aseprite"
+echo "Don't forget to remove the dependencies using either:"
+echo "sudo xbps-remove -Oo"
+echo "x ro"

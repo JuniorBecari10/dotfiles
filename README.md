@@ -46,7 +46,7 @@ If you know of some change that keeps the same experience while reducing the num
 - **Display Manager**: LightDM GTK Greeter
 - **Display Server**: X.org
 - **Bootloader**: GRUB
-- **Code Editor**: Helix (with transparent Catppuccin theme)
+- **Code Editor**: Mitos (Helix fork, with transparent Catppuccin theme)
 - **Shell**: Bash
 - **Audio Server**: PipeWire (with PulseAudio emulation)
 - **Screenshots**: maim + swappy

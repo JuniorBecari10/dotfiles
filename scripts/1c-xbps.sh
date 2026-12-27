@@ -9,8 +9,7 @@ HOME="/home/$USERNAME"
 # List of packages to install
 PACKAGES="
 i3 i3blocks i3lock
-kitty helix yazi
-rofi rofi-calc
+kitty rofi rofi-calc
 redshift xprop
 git xdotool cloc
 pavucontrol
@@ -59,3 +58,6 @@ curl -fsSL https://bun.sh/install | bash
 
 # Install .NET SDK LTS
 "$HOME/dotfiles/scripts/1ca-dotnet.sh"
+
+# Install Mitos Editor
+curl -fsSL https://mitos.computer/install.sh | sh -s -- --install-dir "$HOME/.local/share/mitos" --bin-dir "$HOME/.local/bin"

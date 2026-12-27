@@ -30,7 +30,7 @@ alias update-grub='sudo grub-mkconfig -o /boot/grub/grub.cfg'
 alias clean-kernels='sudo vkpurge rm all'
 alias killall='pkill -9'
 
-export EDITOR=hx
+export EDITOR=ms
 
 # Source functions
 for f in ~/dotfiles/helpers/*.sh; do
@@ -39,7 +39,7 @@ done
 unset f
 
 # Set Path
-PATH="$HOME/.local/share/lspm/bin:$HOME/programs:$HOME/go/bin:$HOME/.cache/.bun/bin:$HOME/.bun/bin:$HOME/.dotnet/tools:$PATH"
+PATH="$HOME/.local/bin:$HOME/.local/share/lspm/bin:$HOME/programs:$HOME/go/bin:$HOME/.cache/.bun/bin:$HOME/.bun/bin:$HOME/.dotnet/tools:$PATH"
 . "$HOME/.cargo/env"
 
 # Define prompt.

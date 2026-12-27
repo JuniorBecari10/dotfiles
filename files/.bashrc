@@ -23,6 +23,8 @@ alias ff='fastfetch'
 alias gc='gitcheck'
 alias gs='git status'
 
+alias cg='cargo'
+
 alias yz='yazi'
 alias update-grub='sudo grub-mkconfig -o /boot/grub/grub.cfg'
 alias clean-kernels='sudo vkpurge rm all'
@@ -37,7 +39,7 @@ done
 unset f
 
 # Set Path
-PATH="$HOME/.local/share/lspctl/bin:$HOME/programs:$HOME/go/bin:$HOME/.cache/.bun/bin:$HOME/.bun/bin:$HOME/.dotnet/tools:$PATH"
+PATH="$HOME/.local/share/lspm/bin:$HOME/programs:$HOME/go/bin:$HOME/.cache/.bun/bin:$HOME/.bun/bin:$HOME/.dotnet/tools:$PATH"
 . "$HOME/.cargo/env"
 
 # Define prompt.

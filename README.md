@@ -143,8 +143,6 @@ All of these aliases and utilities are defined in `.bashrc`.
 `lah`|`ls -lah`|Display the files one per line and also show hidden files, with the file sizes formatted to be more readable by humans.
 `yz`|`yazi`|Shortcut for the `yazi` command.
 `ff`|`fastfetch`|Shortcut for the `fastfetch` command.
-`fsi`|`dotnet fsi`|Shortcut for the `dotnet fsi` subcommand.
-`fsx`|`fsi`|Typo guard for the `fsi` alias.
 `update-grub`|`sudo grub-mkconfig -o /boot/grub/grub.cfg`|Shortcut to update the GRUB configuration. Requires root permission.
 `killall`|`pkill -9`|Kills all instances of the specified program.
 `le`|`ls -1`|`ls` but only one entry per line.
@@ -168,17 +166,7 @@ All of these aliases and utilities are defined in `.bashrc`.
 
 **Variable**|**Value**
 ---|---
-`EDITOR`|`hx`
-`PATH`|`$HOME/.local/share/lspctl/bin:$HOME/programs:$HOME/go/bin:$HOME/.cache/.bun/bin:$HOME/.bun/bin:$HOME/.dotnet/tools:$PATH`
-
-> The final `$PATH` may be modified by `xbps` depending on the packages you install. <br />
-> This listing only shows the changes I did myself or installers this installation scripts run, such as .NET and Bun.
-
-### Externally installed programs
-
-> To remove these programs, you can use the provided uninstallers in this repository.
-
-- .NET.
+`EDITOR`|`ms`
 
 ### Custom utilities
 
